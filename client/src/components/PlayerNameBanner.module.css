@@ -1,0 +1,23 @@
+.row {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	align-items: center;
+	gap: 8px;
+}
+
+.player {
+	justify-self: start;
+	color: #ff4d4d;
+	font-weight: 700;
+}
+
+.opponent {
+	justify-self: end;
+	color: #4d7dff;
+	font-weight: 700;
+}
+
+.spacer {
+	justify-self: center;
+	opacity: 0.6;
+}

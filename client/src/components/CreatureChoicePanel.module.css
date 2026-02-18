@@ -1,0 +1,82 @@
+.panel {
+	display: grid;
+	gap: 10px;
+}
+
+.hint {
+	opacity: 0.75;
+	font-size: 12px;
+}
+
+.choices {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.choiceButton {
+	display: block;
+	padding: 0;
+	border: none;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+	text-align: left;
+}
+
+@keyframes shineFrame {
+	0% {
+		background-position: 0% 50%;
+	}
+	100% {
+		background-position: 200% 50%;
+	}
+}
+
+.grade2Choice {
+	padding: 2px;
+	border-radius: 14px;
+	background: linear-gradient(
+		110deg,
+		rgba(225, 230, 240, 0.12),
+		rgba(255, 255, 255, 0.22),
+		rgba(225, 230, 240, 0.12)
+	);
+	background-size: 200% 200%;
+	animation: shineFrame 6s ease-in-out infinite;
+	box-shadow:
+		0 0 0 1px rgba(255, 255, 255, 0.18),
+		0 0 10px rgba(255, 255, 255, 0.06);
+}
+
+.grade3Choice {
+	padding: 2px;
+	border-radius: 14px;
+	background: linear-gradient(
+		110deg,
+		rgba(255, 215, 90, 0.08),
+		rgba(255, 236, 170, 0.18),
+		rgba(255, 215, 90, 0.08)
+	);
+	background-size: 200% 200%;
+	animation: shineFrame 6s ease-in-out infinite;
+	box-shadow:
+		0 0 0 1px rgba(255, 236, 170, 0.16),
+		0 0 12px rgba(255, 215, 90, 0.07);
+}
+
+.choiceButton:focus-visible {
+	outline: 2px solid rgba(90, 120, 255, 0.85);
+	outline-offset: 2px;
+	border-radius: 12px;
+}
+
+.choiceButton:hover {
+	filter: brightness(1.02);
+}
+
+@media (max-width: 900px) {
+	.choices {
+		grid-template-columns: 1fr;
+	}
+}

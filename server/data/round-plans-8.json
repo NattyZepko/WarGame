@@ -1,0 +1,422 @@
+{
+  "roundIndex": 8,
+  "totalPlans": 6,
+  "plans": [
+    {
+      "roundIndex": 8,
+      "ownerName": "Robert",
+      "waves": [
+        {
+          "index": 1,
+          "slots": [
+            {
+              "creatureId": "fire-5"
+            },
+            {
+              "creatureId": "wind-9"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "slots": [
+            {
+              "creatureId": "fire-6"
+            },
+            {
+              "creatureId": "wind-6"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "slots": [
+            {
+              "creatureId": "electric-5"
+            },
+            {
+              "creatureId": "earth-10"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "slots": [
+            {
+              "creatureId": "ice-8"
+            },
+            {
+              "creatureId": "wind-7"
+            }
+          ]
+        }
+      ],
+      "creatureStrengthenLevels": {
+        "wind-1": 0,
+        "electric-5": 1,
+        "fire-5": 2,
+        "wind-6": 2,
+        "earth-10": 2,
+        "ice-8": 1,
+        "fire-6": 2,
+        "wind-9": 2,
+        "electric-7": 0,
+        "wind-7": 1,
+        "water-10": 0,
+        "ice-6": 1,
+        "ice-2": 0,
+        "earth-3": 0,
+        "electric-9": 0,
+        "earth-4": 0,
+        "earth-6": 0,
+        "earth-2": 0
+      }
+    },
+    {
+      "roundIndex": 8,
+      "ownerName": "Robert (mirror)",
+      "waves": [
+        {
+          "index": 1,
+          "slots": [
+            {
+              "creatureId": "fire-5"
+            },
+            {
+              "creatureId": "wind-9"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "slots": [
+            {
+              "creatureId": "fire-6"
+            },
+            {
+              "creatureId": "wind-6"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "slots": [
+            {
+              "creatureId": "electric-5"
+            },
+            {
+              "creatureId": "earth-10"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "slots": [
+            {
+              "creatureId": "ice-8"
+            },
+            {
+              "creatureId": "wind-7"
+            }
+          ]
+        }
+      ],
+      "creatureStrengthenLevels": {
+        "wind-1": 0,
+        "electric-5": 1,
+        "fire-5": 2,
+        "wind-6": 2,
+        "earth-10": 2,
+        "ice-8": 1,
+        "fire-6": 2,
+        "wind-9": 2,
+        "electric-7": 0,
+        "wind-7": 1,
+        "water-10": 0,
+        "ice-6": 1,
+        "ice-2": 0,
+        "earth-3": 0,
+        "electric-9": 0,
+        "earth-4": 0,
+        "earth-6": 0,
+        "earth-2": 0
+      }
+    },
+    {
+      "roundIndex": 8,
+      "ownerName": "Stewart",
+      "waves": [
+        {
+          "index": 1,
+          "slots": [
+            {
+              "creatureId": "g3-fire-9"
+            },
+            {
+              "creatureId": "g3-fire-6"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "slots": [
+            {
+              "creatureId": "g2-fire-6"
+            },
+            {
+              "creatureId": "g2-fire-1"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "slots": [
+            {
+              "creatureId": "g2-earth-3"
+            },
+            {
+              "creatureId": "g3-earth-9"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "slots": [
+            {
+              "creatureId": "g2-electric-5"
+            },
+            {
+              "creatureId": "g2-wind-8"
+            }
+          ]
+        }
+      ],
+      "creatureStrengthenLevels": {
+        "earth-10": 0,
+        "wind-3": 0,
+        "ice-10": 0,
+        "fire-7": 0,
+        "wind-5": 0,
+        "fire-2": 0,
+        "wind-4": 0,
+        "wind-1": 0,
+        "g2-electric-5": 2,
+        "g2-earth-7": 1,
+        "g2-earth-10": 0,
+        "g2-earth-3": 1,
+        "g2-fire-6": 1,
+        "g2-wind-7": 1,
+        "g2-electric-4": 0,
+        "g2-fire-1": 2,
+        "g2-wind-8": 1,
+        "g3-fire-9": 2,
+        "g3-earth-9": 2,
+        "g3-fire-6": 1
+      }
+    },
+    {
+      "roundIndex": 8,
+      "ownerName": "Clide",
+      "waves": [
+        {
+          "index": 1,
+          "slots": [
+            {
+              "creatureId": "g3-fire-9"
+            },
+            {
+              "creatureId": "g2-water-5"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "slots": [
+            {
+              "creatureId": "g3-ice-2"
+            },
+            {
+              "creatureId": "g2-fire-9"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "slots": [
+            {
+              "creatureId": "g3-earth-10"
+            },
+            {
+              "creatureId": "g3-wind-8"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "slots": [
+            {
+              "creatureId": "g3-wind-1"
+            },
+            {
+              "creatureId": "g3-water-8"
+            }
+          ]
+        }
+      ],
+      "creatureStrengthenLevels": {
+        "electric-6": 0,
+        "electric-8": 2,
+        "ice-8": 1,
+        "ice-1": 0,
+        "fire-8": 0,
+        "g2-electric-10": 0,
+        "g2-water-4": 1,
+        "g2-water-5": 2,
+        "g2-wind-3": 0,
+        "wind-7": 0,
+        "g2-ice-10": 0,
+        "g2-fire-9": 2,
+        "g2-earth-4": 0,
+        "g3-wind-8": 2,
+        "g3-fire-9": 1,
+        "g3-earth-10": 1,
+        "g3-water-8": 0,
+        "g3-ice-2": 1,
+        "g3-wind-1": 0
+      }
+    },
+    {
+      "roundIndex": 8,
+      "ownerName": "Tera",
+      "waves": [
+        {
+          "index": 1,
+          "slots": [
+            {
+              "creatureId": "g3-fire-6"
+            },
+            {
+              "creatureId": "g2-ice-1"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "slots": [
+            {
+              "creatureId": "g3-water-8"
+            },
+            {
+              "creatureId": "g2-fire-1"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "slots": [
+            {
+              "creatureId": "g3-wind-8"
+            },
+            {
+              "creatureId": "g2-wind-8"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "slots": [
+            {
+              "creatureId": "fire-5"
+            },
+            {
+              "creatureId": "g2-earth-7"
+            }
+          ]
+        }
+      ],
+      "creatureStrengthenLevels": {
+        "earth-5": 2,
+        "wind-8": 0,
+        "ice-4": 1,
+        "earth-3": 2,
+        "fire-5": 2,
+        "g2-ice-1": 2,
+        "g2-earth-7": 2,
+        "g2-fire-1": 2,
+        "g3-ice-6": 1,
+        "g3-wind-8": 2,
+        "g3-fire-6": 2,
+        "g2-wind-8": 0,
+        "g2-fire-6": 0,
+        "g3-water-8": 0
+      }
+    },
+    {
+      "roundIndex": 8,
+      "ownerName": "Bobert",
+      "waves": [
+        {
+          "index": 1,
+          "slots": [
+            {
+              "creatureId": "g2-wind-9"
+            },
+            {
+              "creatureId": "g2-electric-5"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "slots": [
+            {
+              "creatureId": "g3-wind-1"
+            },
+            {
+              "creatureId": "g2-wind-2"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "slots": [
+            {
+              "creatureId": "g2-wind-10"
+            },
+            {
+              "creatureId": "g3-earth-7"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "slots": [
+            {
+              "creatureId": "g2-fire-8"
+            },
+            {
+              "creatureId": "fire-5"
+            }
+          ]
+        }
+      ],
+      "creatureStrengthenLevels": {
+        "fire-5": 2,
+        "fire-7": 2,
+        "water-2": 0,
+        "electric-5": 0,
+        "fire-8": 0,
+        "g2-electric-5": 2,
+        "g2-wind-9": 2,
+        "g2-wind-5": 0,
+        "g2-wind-2": 2,
+        "g2-fire-1": 1,
+        "g2-fire-8": 0,
+        "g2-wind-10": 2,
+        "g3-earth-7": 2,
+        "g3-wind-1": 2,
+        "g3-electric-7": 0
+      }
+    }
+  ]
+}

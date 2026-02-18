@@ -1,0 +1,292 @@
+.layout {
+	min-height: 100vh;
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-template-rows: auto 1fr;
+	grid-template-areas:
+		'header'
+		'main';
+	background: #0b1020;
+	color: #e6e8ef;
+}
+
+.header {
+	grid-area: header;
+	padding: 12px 16px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.main {
+	grid-area: main;
+	padding: 16px;
+	display: grid;
+	gap: 12px;
+	align-content: start;
+}
+
+.topBar {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	padding: 5px 10px;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.03);
+}
+
+.topBarSelection {
+	padding: 6px 12px;
+	border-radius: 8px;
+}
+
+.topBarResult {
+	padding: 2px 10px;
+	border-radius: 8px;
+}
+
+.topBarCenter {
+	justify-self: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 28px;
+	line-height: 1;
+}
+
+.roundText {
+	font-weight: 750;
+	font-size: 13px;
+	white-space: nowrap;
+	line-height: 1;
+	letter-spacing: 0.2px;
+}
+
+.topBarResult .roundText {
+	font-size: 12px;
+}
+
+.progressDots {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+}
+
+.progressDot {
+	width: 10px;
+	height: 10px;
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.24);
+	background: transparent;
+}
+
+.progressDotWin {
+	background: rgba(56, 212, 106, 0.95);
+	border-color: rgba(56, 212, 106, 0.95);
+}
+
+.progressDotLose {
+	background: rgba(255, 91, 91, 0.95);
+	border-color: rgba(255, 91, 91, 0.95);
+}
+
+.livesCompact {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 750;
+	font-size: 12px;
+	opacity: 0.92;
+	white-space: nowrap;
+}
+
+.topBarSelection .livesCompact {
+	font-size: 13px;
+}
+
+.heart {
+	color: rgba(255, 91, 91, 0.95);
+}
+
+.roundResultPanel {
+	max-width: 340px;
+	justify-self: center;
+	margin: 0 auto;
+	padding: 10px 12px;
+	border-radius: 12px;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	background: rgba(0, 0, 0, 0.18);
+	display: grid;
+	justify-items: center;
+	text-align: center;
+	gap: 8px;
+}
+
+.roundResultTitle {
+	font-weight: 850;
+	font-size: 14px;
+}
+
+.gameOverWrap {
+	position: relative;
+	min-height: 420px;
+	display: grid;
+	place-items: center;
+	padding: 18px 12px;
+	overflow: hidden;
+}
+
+.confettiCanvas {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	opacity: 0.95;
+}
+
+.gameOverPanel {
+	position: relative;
+	max-width: 520px;
+	width: 100%;
+	padding: 18px 16px;
+	border-radius: 16px;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	background: rgba(0, 0, 0, 0.22);
+	backdrop-filter: blur(6px);
+	display: grid;
+	justify-items: center;
+	text-align: center;
+	gap: 10px;
+}
+
+.gameOverTitle {
+	font-weight: 950;
+	font-size: 28px;
+	letter-spacing: 0.4px;
+}
+
+.gameOverSubtitle {
+	opacity: 0.85;
+	font-size: 13px;
+}
+
+.topBarTitle {
+	font-weight: 750;
+	font-size: 14px;
+}
+
+.topBarSelection .topBarTitle {
+	font-size: 12px;
+}
+
+.ownedTableWrap {
+	margin-top: 8px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 12px;
+	background: rgba(0, 0, 0, 0.14);
+	overflow: auto;
+}
+
+.ownedTable {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 720px;
+}
+
+.ownedTable th,
+.ownedTable td {
+	padding: 8px 10px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	font-size: 12px;
+	white-space: nowrap;
+	text-align: right;
+}
+
+.ownedTable th {
+	position: sticky;
+	top: 0;
+	background: rgba(0, 0, 0, 0.28);
+	backdrop-filter: blur(4px);
+	font-weight: 750;
+	opacity: 0.95;
+}
+
+.ownedHeaderButton {
+	width: 100%;
+	padding: 0;
+	border: none;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-weight: inherit;
+	cursor: pointer;
+	text-align: inherit;
+}
+
+.ownedHeaderButton:hover {
+	text-decoration: underline;
+}
+
+.ownedHeaderButton:focus-visible {
+	outline: 2px solid rgba(90, 120, 255, 0.75);
+	outline-offset: 2px;
+	border-radius: 8px;
+}
+
+.ownedNameDrag {
+	padding: 0;
+	border: none;
+	background: none;
+	font: inherit;
+	font-weight: 850;
+	letter-spacing: 0.2px;
+	cursor: grab;
+	text-align: left;
+}
+
+.ownedNameDrag:active {
+	cursor: grabbing;
+}
+
+.ownedNameDrag:hover {
+	text-decoration: underline;
+}
+
+.ownedRowSelected {
+	background: rgba(90, 120, 255, 0.1);
+}
+
+.battleArenaRow {
+	display: grid;
+	grid-template-columns: 92px 1fr 92px;
+	align-items: center;
+	gap: 14px;
+}
+
+.battleArenaCenter {
+	grid-column: 2;
+	min-width: 0;
+}
+
+.waveTimerGutter {
+	display: grid;
+	place-items: center;
+}
+
+.waveTimerGutterLeft {
+	grid-column: 1;
+}
+
+.waveTimerGutterRight {
+	grid-column: 3;
+}
+
+.waveTimer {
+	width: 60px;
+	height: 60px;
+	display: grid;
+	place-items: center;
+	opacity: 0.95;
+}
+
+.waveTimerSvg {
+	display: block;
+}

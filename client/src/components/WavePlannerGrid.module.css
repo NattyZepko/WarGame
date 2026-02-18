@@ -1,0 +1,102 @@
+.root {
+	display: grid;
+	gap: 10px;
+	padding: 12px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.06);
+}
+
+.header {
+	display: grid;
+	gap: 4px;
+}
+
+.title {
+	font-weight: 700;
+}
+
+.hint {
+	opacity: 0.75;
+	font-size: 12px;
+}
+
+.grid {
+	display: grid;
+	gap: 8px;
+}
+
+.row {
+	display: grid;
+	grid-template-columns: 90px 1fr 1fr;
+	gap: 8px;
+	align-items: stretch;
+}
+
+.waveLabel {
+	opacity: 0.85;
+	align-self: center;
+}
+
+.cell,
+.cellEmpty {
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 10px;
+	padding: 8px;
+	min-height: 52px;
+	display: grid;
+	align-content: center;
+	background: rgba(0, 0, 0, 0.18);
+	color: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.cellInner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.cellLabel {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.indicators {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 900;
+	font-size: 14px;
+	line-height: 1;
+}
+
+.indicatorUp {
+	color: rgba(56, 212, 106, 0.98);
+}
+
+.indicatorDown {
+	color: rgba(255, 91, 91, 0.98);
+}
+
+.cellEmpty {
+	opacity: 0.65;
+	border-style: dashed;
+}
+
+.cell:hover,
+.cellEmpty:hover {
+	border-color: rgba(255, 255, 255, 0.22);
+}
+
+.cell[draggable='true'] {
+	cursor: grab;
+}
+
+.cell[draggable='true']:active {
+	cursor: grabbing;
+}
