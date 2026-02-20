@@ -1,6 +1,6 @@
 {
   "roundIndex": 9,
-  "totalPlans": 5,
+  "totalPlans": 6,
   "plans": [
     {
       "roundIndex": 9,
@@ -353,6 +353,75 @@
         "g3-electric-7": 0,
         "g3-water-3": 0,
         "g3-fire-3": 0
+      }
+    },
+    {
+      "roundIndex": 9,
+      "ownerName": "George",
+      "waves": [
+        {
+          "index": 1,
+          "slots": [
+            {
+              "creatureId": "g3-ice-3"
+            },
+            {
+              "creatureId": "g3-earth-1"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "slots": [
+            {
+              "creatureId": "g3-fire-1"
+            },
+            {
+              "creatureId": "fire-3"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "slots": [
+            {
+              "creatureId": "g3-wind-4"
+            },
+            {
+              "creatureId": "g2-wind-8"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "slots": [
+            {
+              "creatureId": "g3-wind-3"
+            },
+            {
+              "creatureId": "g2-wind-1"
+            }
+          ]
+        }
+      ],
+      "creatureStrengthenLevels": {
+        "earth-4": 0,
+        "fire-4": 1,
+        "electric-9": 2,
+        "fire-3": 2,
+        "earth-5": 0,
+        "fire-5": 0,
+        "g2-electric-4": 2,
+        "g2-wind-8": 0,
+        "g2-water-1": 0,
+        "g2-wind-1": 2,
+        "g2-water-6": 0,
+        "g2-wind-6": 0,
+        "g3-wind-3": 2,
+        "g3-fire-1": 2,
+        "g3-ice-3": 2,
+        "g3-earth-1": 2,
+        "g3-wind-4": 2
       }
     }
   ]

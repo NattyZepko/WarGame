@@ -28,5 +28,7 @@ export function getElementDamageMultiplier(
 	attacker: ElementType,
 	defender: ElementType,
 ): number {
-	return hasElementAdvantage(attacker, defender) ? 1.5 : 1.0;
+	if (hasElementAdvantage(attacker, defender)) return 1.5;
+	if (hasElementAdvantage(defender, attacker)) return 0.75;
+	return 1.0;
 }

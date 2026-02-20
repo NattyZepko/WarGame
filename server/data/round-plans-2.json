@@ -1,6 +1,6 @@
 {
   "roundIndex": 2,
-  "totalPlans": 19,
+  "totalPlans": 24,
   "plans": [
     {
       "roundIndex": 2,
@@ -1102,6 +1102,294 @@
         "fire-7": 2,
         "water-2": 0,
         "electric-5": 0
+      }
+    },
+    {
+      "roundIndex": 2,
+      "ownerName": "Clyde",
+      "waves": [
+        {
+          "index": 1,
+          "slots": [
+            {
+              "creatureId": "fire-1"
+            },
+            {
+              "creatureId": "wind-2"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "slots": [
+            {
+              "creatureId": "wind-1"
+            },
+            {
+              "creatureId": "earth-1"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "slots": [
+            {
+              "creatureId": "water-5"
+            },
+            {
+              "creatureId": "water-1"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "slots": [
+            {
+              "creatureId": "electric-5"
+            },
+            {
+              "creatureId": null
+            }
+          ]
+        }
+      ],
+      "creatureStrengthenLevels": {
+        "electric-5": 0,
+        "water-5": 0,
+        "wind-2": 1,
+        "fire-1": 0,
+        "wind-1": 0,
+        "earth-1": 0,
+        "water-1": 0
+      }
+    },
+    {
+      "roundIndex": 2,
+      "ownerName": "Arik",
+      "waves": [
+        {
+          "index": 1,
+          "slots": [
+            {
+              "creatureId": "electric-4"
+            },
+            {
+              "creatureId": "ice-3"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "slots": [
+            {
+              "creatureId": "wind-1"
+            },
+            {
+              "creatureId": "ice-2"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "slots": [
+            {
+              "creatureId": "electric-1"
+            },
+            {
+              "creatureId": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "slots": [
+            {
+              "creatureId": null
+            },
+            {
+              "creatureId": null
+            }
+          ]
+        }
+      ],
+      "creatureStrengthenLevels": {
+        "electric-4": 2,
+        "ice-3": 1,
+        "electric-1": 0,
+        "ice-2": 0,
+        "wind-1": 0
+      }
+    },
+    {
+      "roundIndex": 2,
+      "ownerName": "Arik",
+      "waves": [
+        {
+          "index": 1,
+          "slots": [
+            {
+              "creatureId": "wind-3"
+            },
+            {
+              "creatureId": "earth-1"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "slots": [
+            {
+              "creatureId": "ice-7"
+            },
+            {
+              "creatureId": "ice-1"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "slots": [
+            {
+              "creatureId": "earth-9"
+            },
+            {
+              "creatureId": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "slots": [
+            {
+              "creatureId": null
+            },
+            {
+              "creatureId": null
+            }
+          ]
+        }
+      ],
+      "creatureStrengthenLevels": {
+        "ice-7": 2,
+        "earth-9": 0,
+        "earth-1": 0,
+        "wind-3": 0,
+        "ice-1": 1
+      }
+    },
+    {
+      "roundIndex": 2,
+      "ownerName": "Derek",
+      "waves": [
+        {
+          "index": 1,
+          "slots": [
+            {
+              "creatureId": "earth-1"
+            },
+            {
+              "creatureId": "wind-6"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "slots": [
+            {
+              "creatureId": "electric-6"
+            },
+            {
+              "creatureId": "ice-5"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "slots": [
+            {
+              "creatureId": "electric-3"
+            },
+            {
+              "creatureId": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "slots": [
+            {
+              "creatureId": null
+            },
+            {
+              "creatureId": null
+            }
+          ]
+        }
+      ],
+      "creatureStrengthenLevels": {
+        "ice-5": 1,
+        "electric-3": 2,
+        "electric-6": 0,
+        "wind-6": 0,
+        "earth-1": 0
+      }
+    },
+    {
+      "roundIndex": 2,
+      "ownerName": "George",
+      "waves": [
+        {
+          "index": 1,
+          "slots": [
+            {
+              "creatureId": "fire-5"
+            },
+            {
+              "creatureId": "fire-3"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "slots": [
+            {
+              "creatureId": "fire-4"
+            },
+            {
+              "creatureId": "electric-9"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "slots": [
+            {
+              "creatureId": "earth-4"
+            },
+            {
+              "creatureId": "earth-5"
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "slots": [
+            {
+              "creatureId": null
+            },
+            {
+              "creatureId": null
+            }
+          ]
+        }
+      ],
+      "creatureStrengthenLevels": {
+        "earth-4": 0,
+        "fire-4": 0,
+        "electric-9": 1,
+        "fire-3": 1,
+        "earth-5": 0,
+        "fire-5": 0
       }
     }
   ]

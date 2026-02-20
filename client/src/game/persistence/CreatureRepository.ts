@@ -2,6 +2,8 @@ import grade1CreaturesJson from '../../data/grade1Creatures.json';
 import grade2CreaturesJson from '../../data/grade2Creatures.json';
 import grade3CreaturesJson from '../../data/grade3Creatures.json';
 
+import { balanceCreatures } from '../balance/balanceCreatures';
+
 import type { CreatureBaseStats } from '../core/Creature';
 import type { CreatureId } from '../core/types';
 
@@ -13,15 +15,15 @@ export class CreatureRepository {
 		if (this.loadPromise) return this.loadPromise;
 		this.loadPromise = (async () => {
 			if (this.creaturesById.size > 0) return;
-			const lists = [
-				grade1CreaturesJson as CreatureBaseStats[],
-				grade2CreaturesJson as CreatureBaseStats[],
-				grade3CreaturesJson as CreatureBaseStats[],
+			const all = [
+				...(grade1CreaturesJson as CreatureBaseStats[]),
+				...(grade2CreaturesJson as CreatureBaseStats[]),
+				...(grade3CreaturesJson as CreatureBaseStats[]),
 			];
-			for (const list of lists) {
-				for (const creature of list) {
-					this.creaturesById.set(creature.id, creature);
-				}
+
+			const balanced = balanceCreatures(all);
+			for (const creature of balanced) {
+				this.creaturesById.set(creature.id, creature);
 			}
 		})().catch((err) => {
 			this.loadPromise = null;

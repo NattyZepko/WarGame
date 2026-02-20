@@ -196,7 +196,7 @@
 		"defense": 9,
 		"maxHealth": 78,
 		"attackSpeed": "slow",
-		"movementSpeed": "slow"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "water-9",
@@ -285,7 +285,7 @@
 		"defense": 9,
 		"maxHealth": 76,
 		"attackSpeed": "medium",
-		"movementSpeed": "medium"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "electric-7",
@@ -341,7 +341,7 @@
 		"defense": 9,
 		"maxHealth": 78,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "earth-2",
@@ -352,7 +352,7 @@
 		"defense": 10,
 		"maxHealth": 80,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "earth-3",
@@ -363,7 +363,7 @@
 		"defense": 9,
 		"maxHealth": 76,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "earth-4",
@@ -374,7 +374,7 @@
 		"defense": 9,
 		"maxHealth": 74,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "earth-5",
@@ -385,7 +385,7 @@
 		"defense": 9,
 		"maxHealth": 72,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "earth-6",
@@ -396,7 +396,7 @@
 		"defense": 9,
 		"maxHealth": 70,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "earth-7",
@@ -418,7 +418,7 @@
 		"defense": 10,
 		"maxHealth": 78,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "earth-9",
@@ -429,7 +429,7 @@
 		"defense": 9,
 		"maxHealth": 80,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "earth-10",
@@ -440,7 +440,7 @@
 		"defense": 9,
 		"maxHealth": 78,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "fast"
 	},
 
 	{
@@ -563,7 +563,7 @@
 		"defense": 9,
 		"maxHealth": 78,
 		"attackSpeed": "medium",
-		"movementSpeed": "medium"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "ice-2",
@@ -585,7 +585,7 @@
 		"defense": 9,
 		"maxHealth": 76,
 		"attackSpeed": "medium",
-		"movementSpeed": "medium"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "ice-4",
@@ -596,7 +596,7 @@
 		"defense": 9,
 		"maxHealth": 74,
 		"attackSpeed": "medium",
-		"movementSpeed": "medium"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "ice-5",
@@ -618,7 +618,7 @@
 		"defense": 9,
 		"maxHealth": 72,
 		"attackSpeed": "medium",
-		"movementSpeed": "medium"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "ice-7",
@@ -629,7 +629,7 @@
 		"defense": 9,
 		"maxHealth": 70,
 		"attackSpeed": "medium",
-		"movementSpeed": "medium"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "ice-8",

@@ -1,4 +1,5 @@
 import { CreatureInstance } from './Creature';
+import { getElementDamageMultiplier } from './ElementalMatrix';
 import { GameConfig } from './GameConfig';
 
 import type { CreatureBaseStats } from './Creature';
@@ -53,6 +54,19 @@ export class BattleSimulation {
 	private timeSeconds = 0;
 	private winner: BattleWinner | null = null;
 	private hadAnyCreatures = false;
+
+	private readonly attackWindups = new WeakMap<
+		CreatureInstance,
+		{
+			untilSeconds: number;
+			targetId: CreatureId | null;
+			behavior: BehaviorCategory;
+		}
+	>();
+	private readonly wanderByCreature = new WeakMap<
+		CreatureInstance,
+		{ angleRad: number; nextChangeAtSeconds: number }
+	>();
 
 	private readonly player: CreatureInstance[] = [];
 	private readonly opponent: CreatureInstance[] = [];
@@ -176,6 +190,35 @@ export class BattleSimulation {
 				continue;
 			}
 
+			// Ranged/AOE must stand still for a short windup before attacking.
+			const now = this.timeSeconds;
+			const windup = this.attackWindups.get(creature);
+			if (windup) {
+				if (now < windup.untilSeconds) {
+					creature.velocity = { x: 0, y: 0 };
+					continue;
+				}
+				// Windup completed: attempt the attack immediately.
+				this.attackWindups.delete(creature);
+				const preferredTarget = windup.targetId
+					? (enemies.find((e) => !e.isDead && e.id === windup.targetId) ?? null)
+					: null;
+				const targetAfterWindup =
+					preferredTarget ?? this.findNearestEnemy(creature, enemies);
+				if (targetAfterWindup) {
+					const dist = this.length(
+						this.sub(targetAfterWindup.position, creature.position),
+					);
+					this.tryAttackNow({
+						attacker: creature,
+						enemies,
+						target: targetAfterWindup,
+						distance: dist,
+						behaviorOverride: windup.behavior,
+					});
+				}
+			}
+
 			const target = this.findNearestEnemy(creature, enemies);
 			if (!target) {
 				creature.velocity = { x: 0, y: 0 };
@@ -188,13 +231,17 @@ export class BattleSimulation {
 				distance <= 1e-6 ? { x: 0, y: 0 } : this.scale(delta, 1 / distance);
 			const away = this.scale(toward, -1);
 
-			// Attacking does not "root" the unit; ranged/AOE should keep moving.
-			this.tryAttack({
+			// Ranged/AOE will start a windup (root) before attacking.
+			const attackResult = this.tryAttack({
 				attacker: creature,
 				enemies,
 				target,
 				distance,
 			});
+			if (attackResult === 'windup') {
+				creature.velocity = { x: 0, y: 0 };
+				continue;
+			}
 
 			const baseSpeed = this.getMoveSpeed(creature);
 			const steer = this.getSteeringVector({
@@ -217,6 +264,12 @@ export class BattleSimulation {
 			creature.velocity = this.scale(dir, speed);
 			this.moveCreature(creature, this.scale(dir, moveDist));
 		}
+	}
+
+	private getAttackWindupSeconds(behavior: BehaviorCategory): number {
+		if (behavior === 'ranged') return 0.6;
+		if (behavior === 'aoe') return 0.3;
+		return 0;
 	}
 
 	private getBehaviorSpeedFactor(behavior: BehaviorCategory): number {
@@ -247,9 +300,17 @@ export class BattleSimulation {
 			args.allies,
 			args.enemies,
 		);
+		const edge = this.getEdgeAvoidanceVector(creature);
+		const wander = this.getWanderVector(creature);
 
 		// If direction is undefined (same position), separation is all we can do.
-		if (this.length(toward) <= 1e-6) return sep;
+		if (this.length(toward) <= 1e-6)
+			return this.add(
+				this.add(sep, this.scale(edge, 2.1)),
+				this.scale(wander, 0.55),
+			);
+
+		let base: Vec2;
 
 		switch (creature.behavior) {
 			case 'melee': {
@@ -257,13 +318,15 @@ export class BattleSimulation {
 				const prefer = Math.max(8, this.config.meleeRange * 0.85);
 				if (targetDistance > prefer) {
 					// Close distance; keep some spacing from allies.
-					return this.add(toward, this.scale(sep, 1.4));
+					base = this.add(toward, this.scale(sep, 1.4));
+					break;
 				}
 				// Already close enough: mostly hold position, gently de-stack.
-				return this.scale(sep, 1.6);
+				base = this.scale(sep, 1.6);
+				break;
 			}
 			case 'ranged': {
-				return this.getKitingSteer({
+				base = this.getKitingSteer({
 					creature,
 					targetDistance,
 					bandMin: this.config.rangedMinRange,
@@ -273,9 +336,10 @@ export class BattleSimulation {
 					sep,
 					side: args.side,
 				});
+				break;
 			}
 			case 'aoe': {
-				return this.getKitingSteer({
+				base = this.getKitingSteer({
 					creature,
 					targetDistance,
 					bandMin: this.config.aoeMinRange,
@@ -285,10 +349,56 @@ export class BattleSimulation {
 					sep,
 					side: args.side,
 				});
+				break;
 			}
 			default:
-				return this.add(toward, this.scale(sep, 1.2));
+				base = this.add(toward, this.scale(sep, 1.2));
+				break;
 		}
+
+		// Randomness + edge avoidance help reduce "edge hugging" and make motion less robotic.
+		const wanderWeight = creature.behavior === 'melee' ? 0.25 : 0.45;
+		return this.add(
+			this.add(base, this.scale(edge, 2.1)),
+			this.scale(wander, wanderWeight),
+		);
+	}
+
+	private getEdgeAvoidanceVector(creature: CreatureInstance): Vec2 {
+		const margin = Math.max(28, this.config.creatureSize * 2.2);
+		const x = creature.position.x;
+		const y = creature.position.y;
+		const w = this.config.arenaWidth;
+		const h = this.config.arenaHeight;
+
+		let vx = 0;
+		let vy = 0;
+		if (x < margin) vx += (margin - x) / margin;
+		if (x > w - margin) vx -= (x - (w - margin)) / margin;
+		if (y < margin) vy += (margin - y) / margin;
+		if (y > h - margin) vy -= (y - (h - margin)) / margin;
+
+		// Stronger push very close to the edge.
+		vx = Math.sign(vx) * Math.pow(Math.abs(vx), 1.35);
+		vy = Math.sign(vy) * Math.pow(Math.abs(vy), 1.35);
+		return { x: vx, y: vy };
+	}
+
+	private getWanderVector(creature: CreatureInstance): Vec2 {
+		const now = this.timeSeconds;
+		let state = this.wanderByCreature.get(creature);
+		if (!state) {
+			state = {
+				angleRad: Math.random() * Math.PI * 2,
+				nextChangeAtSeconds: now + 0.4 + Math.random() * 0.8,
+			};
+			this.wanderByCreature.set(creature, state);
+		}
+		if (now >= state.nextChangeAtSeconds) {
+			state.angleRad += (Math.random() * 2 - 1) * 0.9;
+			state.nextChangeAtSeconds = now + 0.4 + Math.random() * 0.8;
+		}
+		return { x: Math.cos(state.angleRad), y: Math.sin(state.angleRad) };
 	}
 
 	private getKitingSteer(args: {
@@ -381,18 +491,20 @@ export class BattleSimulation {
 		return (hash & 1) === 0 ? 1 : -1;
 	}
 
-	private tryAttack(args: {
+	private tryAttackNow(args: {
 		attacker: CreatureInstance;
 		enemies: CreatureInstance[];
 		target: CreatureInstance;
 		distance: number;
+		behaviorOverride?: BehaviorCategory;
 	}): boolean {
 		const attacker = args.attacker;
 		const now = this.timeSeconds;
 		const timeSinceLast = now - attacker.lastAttackTime;
 		if (timeSinceLast < attacker.attackCooldownSeconds) return false;
 
-		switch (attacker.behavior) {
+		const behavior = args.behaviorOverride ?? attacker.behavior;
+		switch (behavior) {
 			case 'melee': {
 				if (args.distance > this.config.meleeRange) return false;
 				for (const enemy of args.enemies) {
@@ -406,27 +518,26 @@ export class BattleSimulation {
 				return true;
 			}
 			case 'ranged': {
-				// No retreating: ranged can fire as long as target is within max range.
 				if (args.distance > this.config.rangedMaxRange) return false;
 				this.spawnProjectile({ attacker, target: args.target });
 				attacker.lastAttackTime = now;
 				return true;
 			}
 			case 'aoe': {
-				// No retreating: AOE can cast as long as target is within max range.
 				if (args.distance > this.config.aoeMaxRange) return false;
-
-				// Place the AOE circle away from the caster (snapshotted at cast time).
 				const center = {
 					x: args.target.position.x,
 					y: args.target.position.y,
 				};
 				attacker.lastAoeCenter = center;
-
+				// Treat creatures as discs so the AoE circle behaves like it looks:
+				// if any part of an enemy is inside the circle, it gets hit.
+				const enemyBodyRadius = this.config.creatureSize * 0.5;
+				const hitRadius = this.config.aoeRadius + enemyBodyRadius;
 				for (const enemy of args.enemies) {
 					if (enemy.isDead) continue;
 					const d = this.length(this.sub(enemy.position, center));
-					if (d <= this.config.aoeRadius) {
+					if (d <= hitRadius) {
 						this.applyDamage(enemy, this.computeDamage(attacker, enemy));
 					}
 				}
@@ -434,9 +545,42 @@ export class BattleSimulation {
 				return true;
 			}
 			default:
+				return false;
+		}
+	}
+
+	private tryAttack(args: {
+		attacker: CreatureInstance;
+		enemies: CreatureInstance[];
+		target: CreatureInstance;
+		distance: number;
+	}): 'none' | 'windup' | 'attack' {
+		const attacker = args.attacker;
+		const now = this.timeSeconds;
+		const timeSinceLast = now - attacker.lastAttackTime;
+		if (timeSinceLast < attacker.attackCooldownSeconds) return 'none';
+
+		const windupSeconds = this.getAttackWindupSeconds(attacker.behavior);
+		if (windupSeconds > 0) {
+			// Only start a windup if the attacker is in range to (eventually) attack.
+			const maxRange =
+				attacker.behavior === 'ranged'
+					? this.config.rangedMaxRange
+					: this.config.aoeMaxRange;
+			if (args.distance > maxRange) return 'none';
+
+			// If not already winding up, begin now.
+			if (!this.attackWindups.has(attacker)) {
+				this.attackWindups.set(attacker, {
+					untilSeconds: now + windupSeconds,
+					targetId: args.target.id,
+					behavior: attacker.behavior,
+				});
+			}
+			return 'windup';
 		}
 
-		return false;
+		return this.tryAttackNow(args) ? 'attack' : 'none';
 	}
 
 	private spawnProjectile(args: {
@@ -554,7 +698,9 @@ export class BattleSimulation {
 	): number {
 		// Simple tuning: keep fights moving without being too bursty.
 		const raw = attacker.attack * 2 - Math.floor(defender.defense * 0.75);
-		return Math.max(2, raw);
+		const base = Math.max(2, raw);
+		const mult = getElementDamageMultiplier(attacker.element, defender.element);
+		return Math.max(1, Math.round(base * mult));
 	}
 
 	private add(a: Vec2, b: Vec2): Vec2 {

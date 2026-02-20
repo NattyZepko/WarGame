@@ -304,7 +304,7 @@
 		"attack": 13,
 		"defense": 13,
 		"maxHealth": 89,
-		"attackSpeed": "slow",
+		"attackSpeed": "very-fast",
 		"movementSpeed": "very-fast"
 	},
 	{
@@ -338,7 +338,7 @@
 		"defense": 19,
 		"maxHealth": 111,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-earth-2",
@@ -360,7 +360,7 @@
 		"defense": 19,
 		"maxHealth": 120,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-earth-4",
@@ -371,7 +371,7 @@
 		"defense": 18,
 		"maxHealth": 120,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "medium"
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-earth-5",
@@ -382,7 +382,7 @@
 		"defense": 19,
 		"maxHealth": 98,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-earth-6",
@@ -393,7 +393,7 @@
 		"defense": 16,
 		"maxHealth": 120,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-earth-7",
@@ -404,7 +404,7 @@
 		"defense": 16,
 		"maxHealth": 120,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-earth-8",
@@ -415,7 +415,7 @@
 		"defense": 16,
 		"maxHealth": 115,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-earth-9",
@@ -426,7 +426,7 @@
 		"defense": 16,
 		"maxHealth": 100,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-earth-10",
@@ -437,7 +437,7 @@
 		"defense": 20,
 		"maxHealth": 120,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-wind-1",
@@ -480,8 +480,8 @@
 		"attack": 14,
 		"defense": 18,
 		"maxHealth": 120,
-		"attackSpeed": "fast",
-		"movementSpeed": "fast"
+		"attackSpeed": "very-fast",
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-wind-5",
@@ -491,8 +491,8 @@
 		"attack": 20,
 		"defense": 17,
 		"maxHealth": 92,
-		"attackSpeed": "slow",
-		"movementSpeed": "slow"
+		"attackSpeed": "very-fast",
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-wind-6",
@@ -535,8 +535,8 @@
 		"attack": 16,
 		"defense": 11,
 		"maxHealth": 98,
-		"attackSpeed": "fast",
-		"movementSpeed": "fast"
+		"attackSpeed": "very-fast",
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-wind-10",
@@ -557,8 +557,8 @@
 		"attack": 14,
 		"defense": 14,
 		"maxHealth": 104,
-		"attackSpeed": "fast",
-		"movementSpeed": "fast"
+		"attackSpeed": "very-fast",
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-ice-2",
@@ -579,8 +579,8 @@
 		"attack": 11,
 		"defense": 15,
 		"maxHealth": 120,
-		"attackSpeed": "fast",
-		"movementSpeed": "fast"
+		"attackSpeed": "very-fast",
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-ice-4",
@@ -590,8 +590,8 @@
 		"attack": 17,
 		"defense": 20,
 		"maxHealth": 113,
-		"attackSpeed": "fast",
-		"movementSpeed": "fast"
+		"attackSpeed": "very-fast",
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-ice-5",
@@ -601,8 +601,8 @@
 		"attack": 16,
 		"defense": 16,
 		"maxHealth": 120,
-		"attackSpeed": "fast",
-		"movementSpeed": "medium"
+		"attackSpeed": "very-fast",
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-ice-6",
@@ -623,8 +623,8 @@
 		"attack": 10,
 		"defense": 11,
 		"maxHealth": 112,
-		"attackSpeed": "fast",
-		"movementSpeed": "fast"
+		"attackSpeed": "very-fast",
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-ice-8",
@@ -634,8 +634,8 @@
 		"attack": 12,
 		"defense": 20,
 		"maxHealth": 110,
-		"attackSpeed": "fast",
-		"movementSpeed": "medium"
+		"attackSpeed": "very-fast",
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-ice-9",
@@ -645,8 +645,8 @@
 		"attack": 11,
 		"defense": 16,
 		"maxHealth": 120,
-		"attackSpeed": "fast",
-		"movementSpeed": "medium"
+		"attackSpeed": "very-fast",
+		"movementSpeed": "very-fast"
 	},
 	{
 		"id": "g3-ice-10",
@@ -656,7 +656,7 @@
 		"attack": 14,
 		"defense": 20,
 		"maxHealth": 120,
-		"attackSpeed": "fast",
-		"movementSpeed": "medium"
+		"attackSpeed": "very-fast",
+		"movementSpeed": "very-fast"
 	}
 ]

@@ -30,7 +30,8 @@ export function CreatureChoicePanel({
 	return (
 		<div className={styles.panel}>
 			<div className={styles.hint}>
-				Stats shown are what you'll have after picking (duplicates strengthen).
+				Picking the same creature strengthens it. Asterisk * indicates the
+				strengthen level after picking.
 			</div>
 			<div className={styles.choices}>
 				{choices.map((creature) => {

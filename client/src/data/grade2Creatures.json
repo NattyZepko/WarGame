@@ -338,7 +338,7 @@
 		"defense": 15,
 		"maxHealth": 90,
 		"attackSpeed": "medium",
-		"movementSpeed": "slow"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "g2-earth-2",
@@ -360,7 +360,7 @@
 		"defense": 13,
 		"maxHealth": 72,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "g2-earth-4",
@@ -382,7 +382,7 @@
 		"defense": 15,
 		"maxHealth": 100,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "g2-earth-6",
@@ -404,7 +404,7 @@
 		"defense": 15,
 		"maxHealth": 100,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "g2-earth-8",
@@ -415,7 +415,7 @@
 		"defense": 13,
 		"maxHealth": 100,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "g2-earth-9",
@@ -426,7 +426,7 @@
 		"defense": 13,
 		"maxHealth": 79,
 		"attackSpeed": "very-fast",
-		"movementSpeed": "slow"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "g2-earth-10",
@@ -437,7 +437,7 @@
 		"defense": 13,
 		"maxHealth": 100,
 		"attackSpeed": "fast",
-		"movementSpeed": "medium"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "g2-wind-1",
@@ -624,7 +624,7 @@
 		"defense": 13,
 		"maxHealth": 74,
 		"attackSpeed": "fast",
-		"movementSpeed": "medium"
+		"movementSpeed": "fast"
 	},
 	{
 		"id": "g2-ice-8",
@@ -657,6 +657,6 @@
 		"defense": 15,
 		"maxHealth": 100,
 		"attackSpeed": "fast",
-		"movementSpeed": "medium"
+		"movementSpeed": "fast"
 	}
 ]

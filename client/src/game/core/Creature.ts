@@ -30,6 +30,7 @@ export class CreatureInstance {
 	readonly baseMaxHealth: number;
 	readonly baseAttackSpeed: AttackSpeedCategory;
 	readonly baseMovementSpeed: MovementSpeedCategory;
+	private readonly grade: 1 | 2 | 3;
 
 	strengthenLevel: StrengthenLevel;
 
@@ -48,6 +49,12 @@ export class CreatureInstance {
 		this.name = base.name;
 		this.behavior = base.behavior;
 		this.element = base.element;
+
+		this.grade = base.id.startsWith('g3-')
+			? 3
+			: base.id.startsWith('g2-')
+				? 2
+				: 1;
 
 		this.baseAttack = base.attack;
 		this.baseDefense = base.defense;
@@ -68,16 +75,29 @@ export class CreatureInstance {
 		this.fadeStartTime = null;
 	}
 
+	private getStrengthenMultiplier(): number {
+		// Grade scaling: grade 1 baseline, grade 2 stronger, grade 3 even stronger.
+		if (this.grade === 2) return 1.5;
+		if (this.grade === 3) return 2.0;
+		return 1.0;
+	}
+
 	get maxHealth(): number {
-		return this.baseMaxHealth + 12 * this.strengthenLevel;
+		const mult = this.getStrengthenMultiplier();
+		const perLevel = Math.round(12 * mult);
+		return this.baseMaxHealth + perLevel * this.strengthenLevel;
 	}
 
 	get attack(): number {
-		return this.baseAttack + this.strengthenLevel * 2;
+		const mult = this.getStrengthenMultiplier();
+		const perLevel = Math.round(2 * mult);
+		return this.baseAttack + perLevel * this.strengthenLevel;
 	}
 
 	get defense(): number {
-		return this.baseDefense + this.strengthenLevel * 2;
+		const mult = this.getStrengthenMultiplier();
+		const perLevel = Math.round(2 * mult);
+		return this.baseDefense + perLevel * this.strengthenLevel;
 	}
 
 	get attackCooldownSeconds(): number {
